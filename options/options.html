@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Bunk Or Not — Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="../assets/icons/icon48.png" alt="" />
+      <h1>Bunk Or Not — Settings</h1>
+    </header>
+
+    <section class="card">
+      <h2>Display Mode</h2>
+      <label class="radio-row">
+        <input type="radio" name="displayMode" value="floating" />
+        Floating widget on every page
+      </label>
+      <label class="radio-row">
+        <input type="radio" name="displayMode" value="toolbar" />
+        Toolbar popup only
+      </label>
+      <p class="hint">Note: the John Cena entrance alarm sound isn't bundled for copyright reasons. Replace <code>assets/sounds/alarm.mp3</code> with your own clip to use it.</p>
+    </section>
+
+    <section class="card">
+      <h2>Add a Class</h2>
+      <form id="add-class-form">
+        <div class="row">
+          <input type="text" id="f-subject" placeholder="Subject" required />
+          <input type="text" id="f-teacher" placeholder="Teacher" required />
+        </div>
+        <div class="row">
+          <input type="text" id="f-room" placeholder="Room" required />
+          <select id="f-day" required>
+            <option value="">Day</option>
+            <option value="mon">Monday</option>
+            <option value="tue">Tuesday</option>
+            <option value="wed">Wednesday</option>
+            <option value="thu">Thursday</option>
+            <option value="fri">Friday</option>
+            <option value="sat">Saturday</option>
+            <option value="sun">Sunday</option>
+          </select>
+        </div>
+        <div class="row">
+          <label class="time-label">Start<input type="time" id="f-start" required /></label>
+          <label class="time-label">End<input type="time" id="f-end" required /></label>
+        </div>
+        <button type="submit">Add Class</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Import CSV</h2>
+      <p class="hint">Header row required: subject,teacher,room,day,startTime,endTime (day = mon/tue/wed/thu/fri/sat/sun, time = 24h HH:MM)</p>
+      <input type="file" id="csv-file" accept=".csv" />
+      <div id="csv-preview"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <h2>Weekly Timetable</h2>
+        <button id="clear-all" class="danger-btn">Clear All</button>
+      </div>
+      <div id="timetable-by-day"></div>
+    </section>
+  </div>
+
+  <script src="../lib/timeUtils.js"></script>
+  <script src="../lib/storage.js"></script>
+  <script src="../lib/csvParser.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

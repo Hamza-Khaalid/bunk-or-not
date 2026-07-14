@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Bunk Or Not</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <img src="../assets/icons/icon48.png" alt="" class="logo" />
+    <h1>Bunk Or Not</h1>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="today">Today</button>
+    <button class="tab-btn" data-tab="timetable">Timetable</button>
+  </nav>
+
+  <!-- TODAY TAB -->
+  <div class="tab-panel active" id="tab-today">
+    <section id="today-section">
+      <h2>Today's Classes</h2>
+      <div id="today-list"></div>
+      <p id="no-classes" class="empty-state" style="display:none;">No classes today. Enjoy the freedom.</p>
+    </section>
+
+    <section id="timer-section">
+      <h2>Quick Timer</h2>
+      <form id="timer-form">
+        <input type="text" id="timer-label" placeholder="Label (e.g. Assignment deadline)" required />
+        <input type="number" id="timer-minutes" placeholder="Minutes from now" min="1" required />
+        <button type="submit">Set Timer</button>
+      </form>
+      <div id="timer-list"></div>
+    </section>
+  </div>
+
+  <!-- TIMETABLE TAB -->
+  <div class="tab-panel" id="tab-timetable">
+    <section class="tt-card">
+      <h2>Display Mode</h2>
+      <div class="segmented">
+        <label class="segmented-option">
+          <input type="radio" name="displayMode" value="floating" />
+          <span>Floating widget</span>
+        </label>
+        <label class="segmented-option">
+          <input type="radio" name="displayMode" value="toolbar" />
+          <span>Toolbar only</span>
+        </label>
+      </div>
+      <p class="hint">Drop your own alarm clip at <code>assets/sounds/alarm.mp3</code> to replace the placeholder sound.</p>
+    </section>
+
+    <section class="tt-card">
+      <h2>Add a Class</h2>
+      <form id="add-class-form">
+        <div class="field-group">
+          <input type="text" id="f-subject" placeholder="Subject" required />
+          <input type="text" id="f-teacher" placeholder="Teacher" required />
+        </div>
+        <div class="field-group">
+          <input type="text" id="f-room" placeholder="Room" required />
+          <select id="f-day" required>
+            <option value="">Day</option>
+            <option value="mon">Monday</option>
+            <option value="tue">Tuesday</option>
+            <option value="wed">Wednesday</option>
+            <option value="thu">Thursday</option>
+            <option value="fri">Friday</option>
+            <option value="sat">Saturday</option>
+            <option value="sun">Sunday</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="time-label">Start<input type="time" id="f-start" required /></label>
+          <label class="time-label">End<input type="time" id="f-end" required /></label>
+        </div>
+        <button type="submit">Add Class</button>
+      </form>
+    </section>
+
+    <section class="tt-card">
+      <h2>Import CSV</h2>
+      <p class="hint">Header: subject,teacher,room,day,startTime,endTime</p>
+      <label class="file-drop" for="csv-file">
+        <span id="csv-file-label">Choose CSV file</span>
+      </label>
+      <input type="file" id="csv-file" accept=".csv" hidden />
+      <div id="csv-preview"></div>
+    </section>
+
+    <section class="tt-card">
+      <div class="section-header">
+        <h2>Weekly Timetable</h2>
+        <button id="clear-all" class="danger-btn">Clear All</button>
+      </div>
+      <div id="timetable-by-day"></div>
+    </section>
+  </div>
+
+  <script src="../lib/timeUtils.js"></script>
+  <script src="../lib/storage.js"></script>
+  <script src="../lib/csvParser.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
